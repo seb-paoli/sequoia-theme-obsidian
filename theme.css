@@ -1,34 +1,118 @@
 body {
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--checkbox-radius: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
-}
+	/* Notebook Navigator plugins */
+	/* Manage Navigation Panel */
+	--nn-theme-nav-bg: rgba(49, 44, 44, 0.8);
+	--nn-theme-nav-separator-color: #000000;
+    --nn-theme-nav-separator-background: var(--nn-theme-nav-separator-color);
+	--nn-theme-nav-separator-height: 1px;
+	--nn-theme-nav-separator-opacity: 1.0;
 
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
-	display: none;
-}
+	/* Navigation items */
+	--nn-theme-navitem-chevron-color: #806464;
+	--nn-theme-navitem-icon-color: #FF606D;
+	--nn-theme-navitem-name-color: #E1E0E0;
+	--nn-theme-navitem-file-name-color: #E3DEDE;
+	--nn-theme-navitem-count-color: var(--nn-theme-navitem-chevron-color);
+	--nn-theme-navitem-count-bg: transparent;
+	--nn-theme-navitem-count-border-radius: 0px;
+	--nn-theme-navitem-border-radius: 0px;
+	--nn-theme-navitem-hover-bg: transparent;
+	--nn-theme-navitem-selected-bg: #D03C40;
+	--nn-theme-navitem-selected-chevron-color: #FFFFFF;
+	--nn-theme-navitem-selected-icon-color: var(--nn-theme-navitem-selected-chevron-color);
+	--nn-theme-navitem-selected-name-color: var(--nn-theme-navitem-selected-chevron-color);
+	--nn-theme-navitem-selected-count-color: var(--nn-theme-navitem-selected-chevron-color);
+	--nn-theme-navitem-selected-count-bg: rgba(0, 0, 0, 0.0);
+	--nn-theme-navitem-selected-inactive-bg: #433F3F;
+	--nn-theme-navitem-selected-inactive-name-color: #756F6F;
+	--nn-theme-navitem-selected-inactive-chevron-color: #878080;
+	--nn-theme-navitem-selected-inactive-icon-color: #9F575C;
+	--nn-theme-navitem-selected-inactive-count-color: var(--nn-theme-navitem-selected-inactive-chevron-color);
+	--nn-theme-navitem-selected-inactive-count-bg: rgba(0, 0, 0, 0.0);
+	--nn-theme-navitem-border-width: 0px;
+	--nn-theme-navitem-count-border-width: 0px;
 
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
-}
+	  /* Navigation text styling */
+	--nn-theme-navitem-name-font-weight: 500;
+	--nn-theme-navitem-file-name-font-weight: 300;
+	--nn-theme-navitem-custom-color-name-font-weight: 600;
+	--nn-theme-navitem-count-font-weight: 500;
 
-.menu {
-	padding: var(--size-2-1);
-}
+	  /* Pane divider */
+	  --nn-theme-divider-border-color: #000000;
+	  --nn-theme-divider-resize-handle-hover-bg: var(--nn-theme-divider-border-color);
 
-.menu-item {
-	padding: var(--size-4-1) var(--size-4-2);
-}
+	 /* List pane */
+	 --nn-theme-list-bg: #271F1F;
+	 --nn-theme-list-header-icon-color: #BCB6B5;
+	 --nn-theme-list-header-breadcrumb-color: var(--nn-theme-list-header-icon-color);
+	 --nn-theme-list-header-breadcrumb-font-weight: var(--nn-theme-navitem-name-font-weight);
+	 --nn-theme-list-search-active-bg: #474142;
+	 --nn-theme-list-search-border-color: #9D595A;
+	 --nn-theme-list-heading-color: var(--nn-theme-list-header-icon-color);
+	 --nn-theme-list-group-header-color: #9E9A9A;
+	 --nn-theme-list-separator-color: #3c3535;
 
-.menu-separator {
-	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+  /* File items */
+  --nn-theme-file-name-color: #DEDDDD;
+  --nn-theme-file-preview-color: #9E9A9A;
+  --nn-theme-file-task-icon-color: #afb1b3;
+
+  --nn-theme-file-date-color: #DEDDDD;
+  --nn-theme-file-tag-color: #FFFFFF;
+  --nn-theme-file-tag-custom-color-text-color: #FFFFFF;
+  --nn-theme-file-tag-bg: #524C4C;
+  --nn-theme-file-property-color: #FFFFFF;
+  --nn-theme-file-property-bg: #524C4C;
+  --nn-theme-file-tag-border-radius: 0px;
+  --nn-theme-file-property-border-radius: 0px;
+  --nn-theme-file-border-radius: 0px;
+
+  --nn-theme-file-selected-bg: #FE5257;
+  --nn-theme-file-selected-name-color: #FFFFFF;
+  --nn-theme-file-selected-preview-color: #FFCDCE;
+  --nn-theme-file-selected-date-color: #FFFFFF;
+  --nn-theme-file-selected-word-count-color: #FFFFFF;
+  --nn-theme-file-selected-parent-color: #FFFFFF;
+  --nn-theme-file-selected-tag-color: #FFFFFF;
+  --nn-theme-file-selected-tag-bg: #FE7579;
+  --nn-theme-file-selected-property-color: #FFFFFF;
+  --nn-theme-file-selected-property-bg: #FE7579;
+
+  --nn-theme-file-selected-inactive-bg: #474645;
+  --nn-theme-file-selected-inactive-name-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-preview-color: #ACACAC;
+  --nn-theme-file-selected-inactive-date-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-word-count-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-parent-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-tag-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-tag-bg: #6C6B6A;
+  --nn-theme-file-selected-inactive-property-color: #E3E3E3;
+  --nn-theme-file-selected-inactive-property-bg: #6C6B6A;
+
+  --nn-theme-file-border-width: 0px;
+  --nn-theme-file-pill-border-width: 0px;
+
+    /* File text styling */
+	--nn-theme-list-group-header-font-weight: 700;
+	--nn-theme-file-name-font-weight: 800;
+	--nn-theme-file-compact-name-font-weight: 800;
+	--nn-theme-file-preview-font-weight: 400;
+	--nn-theme-file-date-font-weight: 500;
+	--nn-theme-file-tag-font-weight: 500;
+
+	  /* Quick actions */
+	  --nn-theme-quick-actions-bg: transparent;
+	  --nn-theme-quick-actions-border: transparent;
+	  --nn-theme-quick-actions-border-radius: 4px;
+	  --nn-theme-quick-actions-icon-color: #BCB6B5;
+	  --nn-theme-quick-actions-icon-hover-color: #BCB6B5;
+	  --nn-theme-quick-actions-separator-color: transparent;
+
+  /* Headers */
+  --nn-theme-header-button-icon-color: #BCB6B5;
+  --nn-theme-header-button-hover-bg: transparent;
+  --nn-theme-header-button-active-bg: #FE7579;
+  --nn-theme-header-button-active-icon-color: #FFFFFF;
+  --nn-theme-header-button-disabled-icon-color: #6C6B6A;
 }
