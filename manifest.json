@@ -1,7 +1,7 @@
 {
-	"name": "Sample Theme",
-	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md"
+	"name": "Sequoia Theme",
+	"version": "0.1.0",
+	"minAppVersion": "1.12.7",
+	"author": "Seb Paoli",
+	"authorUrl": "https://poneyh.org"
 }
