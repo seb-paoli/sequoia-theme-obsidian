@@ -115,4 +115,110 @@ body {
   --nn-theme-header-button-active-bg: #FE7579;
   --nn-theme-header-button-active-icon-color: #FFFFFF;
   --nn-theme-header-button-disabled-icon-color: #6C6B6A;
+
+	/* Frosted glass — navigation panel (see rules below) */
+	--sequoia-nav-blur: 40px;
+	--sequoia-nav-glass-bg: rgba(49, 44, 44, 0.45);
+}
+
+/*
+ * ============================================================
+ * TODO: Full Glass Effect — ce qu'il faut implémenter
+ * ============================================================
+ *
+ * PRÉREQUIS (plugin externe, Windows uniquement) :
+ *   "Obsidian Translucent BG" (https://github.com/MellowMarsh-Git/Obsidian-Translucent-BG)
+ *   Active les matériaux Windows 11 natifs (Mica / Acrylic / Tabbed) via
+ *   l'API Electron BrowserWindow.setBackgroundMaterial.
+ *   Activer les deux toggles "theme-managed" dans les settings du plugin —
+ *   il injecte alors la variable native --workspace-background-translucent
+ *   qu'Obsidian et les thèmes sont censés utiliser.
+ *
+ * ÉTAPE 1 — Brancher la variable native d'Obsidian (dans body {}) :
+ *
+ *   --background-primary: var(--workspace-background-translucent);
+ *   --background-secondary: var(--workspace-background-translucent);
+ *   --background-primary-alt: var(--workspace-background-translucent);
+ *
+ *   Le plugin injecte --workspace-background-translucent avec la bonne
+ *   couleur tintée + opacité. En son absence la variable est indéfinie,
+ *   ce qui tombe en dégradation gracieuse (voir bas de ce bloc).
+ *
+ * ÉTAPE 2 — Scoper les z-index (ajouter) :
+ *
+ *   .app-container {
+ *     position: relative;
+ *     isolation: isolate;
+ *   }
+ *
+ * ÉTAPE 3 — Restaurer un fond opaque sur tous les panels SAUF le nav panel.
+ *   L'éditeur, la ribbon, les modales, les menus doivent rester lisibles.
+ *   Utiliser les DevTools Obsidian (Ctrl+Shift+I) pour identifier les
+ *   sélecteurs qui "fuient" encore après l'étape 1. Exemples de base :
+ *
+ *   .workspace-split.mod-root,
+ *   .workspace-leaf-content[data-type="markdown"] .view-content {
+ *     background-color: #1A1212;
+ *   }
+ *   .workspace-ribbon {
+ *     background-color: #1A1212;
+ *   }
+ *   .modal, .menu, .suggestion-container {
+ *     background-color: rgba(30, 22, 22, 0.92);
+ *     backdrop-filter: blur(20px) saturate(140%);
+ *   }
+ *
+ * ÉTAPE 4 — Le panneau nav (ci-dessous) n'a rien à changer.
+ *   Son backdrop-filter fonctionnera automatiquement une fois l'app
+ *   transparente derrière lui. Ajuster --sequoia-nav-glass-bg au goût.
+ *
+ * DÉGRADATION GRACIEUSE (sans plugin) :
+ *   --workspace-background-translucent non définie → fallback sur les
+ *   couleurs Sequoia opaques. Aucun code supplémentaire nécessaire.
+ * ============================================================
+ */
+
+/*
+ * Notebook Navigator — frosted navigation pane (desktop)
+ *
+ * Plugin `contain: layout style` blocks backdrop sampling — overridden below.
+ */
+.view-content.notebook-navigator,
+.workspace-leaf-content[data-type="notebook-navigator"] .view-content,
+.notebook-navigator:not(.notebook-navigator-mobile) {
+	background-color: transparent !important;
+}
+
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane {
+	position: relative;
+	z-index: 1;
+	contain: none !important;
+	background-color: transparent !important;
+}
+
+/* Glass layer (more reliable than backdrop on the pane box in Electron/Windows) */
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-color: var(--sequoia-nav-glass-bg);
+	-webkit-backdrop-filter: blur(var(--sequoia-nav-blur)) saturate(160%);
+	backdrop-filter: blur(var(--sequoia-nav-blur)) saturate(160%);
+	transform: translateZ(0);
+}
+
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane > * {
+	position: relative;
+	z-index: 1;
+}
+
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-navigation-pane-scroller,
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-shortcut-pinned,
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-pane-header,
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-vault-title-area,
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-single-pane-calendar,
+.notebook-navigator:not(.notebook-navigator-mobile) .nn-navigation-pane .nn-navigation-calendar-overlay {
+	background-color: transparent !important;
 }
